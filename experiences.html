@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expériences · BAKITI GROUP</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<script src="js/header.js"></script>
+<section class="hero compact">
+  <h1>Expériences & gastronomie</h1>
+  <p>Excursions, safaris, dîners typiques : vivez le Maroc au-delà du football.</p>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <h2><i class="fas fa-camera" style="color:var(--accent);"></i> <span id="offersTitle">Toutes les expériences</span></h2>
+  </div>
+  <div class="filters">
+    <script src="js/offer-filters.js"></script>
+  </div>
+  <div class="cards-grid" id="offersGrid"></div>
+  <div id="noResults" class="text-center hidden" style="padding:2rem;color:var(--text-light);">Aucun résultat.</div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div><h4>BAKITI GROUP</h4><ul><li><a href="a-propos.html">À propos</a></li><li><a href="#">Carrières</a></li><li><a href="#">Presse</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div><h4>Explorer</h4><ul><li><a href="villas.html">Villas</a></li><li><a href="transferts.html">Transferts</a></li><li><a href="billets.html">Billets</a></li><li><a href="experiences.html">Expériences</a></li></ul></div>
+    <div><h4>Support</h4><ul><li><a href="contact.html">Centre d'aide</a></li><li><a href="#">Annulation</a></li><li><a href="contact.html">Nous contacter</a></li><li><a href="#">FAQ</a></li></ul></div>
+    <div><h4>Légal</h4><ul><li><a href="#">Conditions</a></li><li><a href="#">Confidentialité</a></li><li><a href="#">Cookies</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 BAKITI GROUP</span>
+    <div class="lang-switch" id="footerLangSwitch">
+      <button data-lang="fr" class="active">FR</button><button data-lang="en">EN</button><button data-lang="ar">AR</button>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay"><div class="modal" id="modalContent"></div></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h3><i class="fas fa-shopping-bag"></i> Mon panier</h3><button class="icon-btn" onclick="closeCart()"><i class="fas fa-times"></i></button></div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-footer"><div class="cart-total"><span>Total</span><span id="cartTotal">0 €</span></div><button class="btn-primary" style="width:100%;" onclick="startCheckout()"><i class="fas fa-credit-card"></i> Passer commande</button></div>
+</div>
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', ()=>{ 
+  state.category = 'experience'; 
+  // Inclure aussi la gastronomie
+  const originalFilter = getFilteredOffers;
+  window.getFilteredOffers = function(){
+    let list = [...CATALOG].filter(i=>i.type==='experience'||i.type==='food');
+    if(state.filters.city) list = list.filter(i=>i.city===state.filters.city);
+    list = list.filter(i=>i.price <= state.filters.maxPrice);
+    if(state.filters.sort==='price-asc') list.sort((a,b)=>a.price-b.price);
+    else if(state.filters.sort==='price-desc') list.sort((a,b)=>b.price-a.price);
+    else if(state.filters.sort==='rating') list.sort((a,b)=>b.rating-a.rating);
+    return list;
+  };
+  renderOffers();
+});
+</script>
+</body>
+</html>

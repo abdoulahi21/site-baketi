@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>BAKITI GROUP · Réservation & Événements</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+<script src="js/header.js"></script>
+<!-- HERO -->
+<section class="hero">
+  <h1 id="heroTitle">Vivez la CAN 2025 au Maroc avec BAKITI</h1>
+  <p id="heroText">Villas, transferts en van et billets de stade. Réservez votre expérience football exclusive à Casablanca, Marrakech, Rabat et Tanger.</p>
+  <div class="search-card">
+    <div class="search-row">
+      <div class="search-field">
+        <label><i class="fas fa-map-pin"></i> Destination</label>
+        <select id="searchDestination">
+          <option value="">Toutes</option>
+          <option>Casablanca</option>
+          <option>Marrakech</option>
+          <option>Rabat</option>
+          <option>Tanger</option>
+          <option>Abidjan</option>
+          <option>Dakar</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label><i class="fas fa-calendar"></i> Arrivée</label>
+        <input type="date" value="2025-12-21" id="searchArrival">
+      </div>
+      <div class="search-field">
+        <label><i class="fas fa-calendar"></i> Départ</label>
+        <input type="date" value="2025-12-28" id="searchDeparture">
+      </div>
+      <div class="search-field">
+        <label><i class="fas fa-users"></i> Voyageurs</label>
+        <select id="searchGuests">
+          <option value="2">2 adultes</option>
+          <option value="4">4 adultes</option>
+          <option value="8">6 adultes + 2 enfants</option>
+          <option value="12">Groupe (8+)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-primary" id="searchBtn"><i class="fas fa-search"></i> Rechercher</button>
+  </div>
+</section>
+
+<!-- COUNTDOWN HERO -->
+<section class="countdown-hero" id="countdownHero">
+  <h3 id="cdHeroTitle">⏱️ Le compte à rebours est lancé</h3>
+  <p id="cdHeroText">La CAN 2025 au Maroc commence dans</p>
+  <div class="big-timer">
+    <div class="big-cd"><div class="num" id="bigD">00</div><div class="lbl" id="bigLblD">Jours</div></div>
+    <div class="big-cd"><div class="num" id="bigH">00</div><div class="lbl" id="bigLblH">Heures</div></div>
+    <div class="big-cd"><div class="num" id="bigM">00</div><div class="lbl" id="bigLblM">Minutes</div></div>
+    <div class="big-cd"><div class="num" id="bigS">00</div><div class="lbl" id="bigLblS">Secondes</div></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" style="padding-bottom:0;">
+  <div class="category-scroll">
+    <button class="category-chip active" data-cat="all"><i class="fas fa-border-all"></i> Tout</button>
+    <button class="category-chip" data-cat="villa"><i class="fas fa-house-chimney"></i> Villas</button>
+    <button class="category-chip" data-cat="transfer"><i class="fas fa-van-shuttle"></i> Transferts</button>
+    <button class="category-chip" data-cat="ticket"><i class="fas fa-ticket"></i> Billets stade</button>
+    <button class="category-chip" data-cat="experience"><i class="fas fa-camera"></i> Excursions</button>
+    <button class="category-chip" data-cat="food"><i class="fas fa-utensils"></i> Gastronomie</button>
+  </div>
+</section>
+
+<!-- OFFRES -->
+<section class="section" id="villas">
+  <div class="section-header">
+    <h2><i class="fas fa-house-chimney" style="color:var(--accent);"></i> <span id="offersTitle">Nos offres</span></h2>
+    <span class="see-all" onclick="resetFilters()">Tout voir <i class="fas fa-arrow-right"></i></span>
+  </div>
+  <div class="filters">
+    <script src="js/offer-filters.js"></script>
+  </div>
+  <div class="cards-grid" id="offersGrid"></div>
+  <div id="noResults" class="text-center hidden" style="padding:2rem;color:var(--text-light);">
+    <i class="fas fa-search" style="font-size:2rem;margin-bottom:.5rem;display:block;color:var(--border);"></i>
+    Aucun résultat pour ces critères.
+  </div>
+</section>
+
+<!-- BANNIERE CAN -->
+<div class="can-banner" id="can">
+  <div>
+    <h3 id="canTitle"><i class="fas fa-trophy"></i> Pack CAN 2025 · Maroc</h3>
+    <p id="canText">Villa + van + billets · À partir de 1 250 € / personne</p>
+  </div>
+  <button class="btn-primary" style="background:#fff;color:var(--primary);" onclick="openPackModal()"><i class="fas fa-star"></i> Découvrir</button>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <h4>BAKITI GROUP</h4>
+      <ul>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="#">Carrières</a></li>
+        <li><a href="#">Presse</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explorer</h4>
+      <ul>
+        <li><a href="villas.html">Villas</a></li>
+        <li><a href="transferts.html">Transferts</a></li>
+        <li><a href="billets.html">Billets</a></li>
+        <li><a href="experiences.html">Expériences</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <ul>
+        <li><a href="contact.html">Centre d'aide</a></li>
+        <li><a href="#">Annulation</a></li>
+        <li><a href="contact.html">Nous contacter</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Légal</h4>
+      <ul>
+        <li><a href="#">Conditions</a></li>
+        <li><a href="#">Confidentialité</a></li>
+        <li><a href="#">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 BAKITI GROUP · Tous droits réservés</span>
+    <div class="lang-switch" id="footerLangSwitch">
+      <button data-lang="fr" class="active">FR</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="ar">AR</button>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay"><div class="modal" id="modalContent"></div></div>
+
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3><i class="fas fa-shopping-bag"></i> Mon panier</h3>
+    <button class="icon-btn" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">0 €</span></div>
+    <button class="btn-primary" style="width:100%;" onclick="startCheckout()"><i class="fas fa-credit-card"></i> Passer commande</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
