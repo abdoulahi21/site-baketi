@@ -28,7 +28,7 @@
     <header class="header">
       <a href="index.html" class="logo"><img src="assets/logo.png" alt="BAKITI GROUP" class="logo-img" style="width:100px;height:auto;margin-left:20px;"></a>
       <div class="header-controls">
-       <nav class="main-nav${isHome ? ' center' : ''}">
+       <nav class="main-nav${isHome ? ' center' : ''}" id="mainNav">
       ${links.map(([href, label]) => `<a href="${href}"${currentPage === href ? ' class="active"' : ''}>${label}</a>`).join('')}
        </nav>
         <div class="selector-group" id="langSelector">
@@ -47,6 +47,7 @@
           </select>
         </div>
         <div class="header-icons">
+          <button class="icon-btn menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainNav"><i class="fas fa-bars"></i></button>
           ${isHome ? '<button class="icon-btn" aria-label="Recherche" onclick="document.getElementById(\'searchDestination\').focus()"><i class="fas fa-search"></i></button>' : ''}
           <button class="icon-btn" aria-label="Favoris" onclick="showFavorites()"><i class="fas fa-heart"></i><span class="badge hidden" id="favBadge">0</span></button>
           <button class="icon-btn" aria-label="Panier" onclick="openCart()"><i class="fas fa-shopping-bag"></i><span class="badge hidden" id="cartBadge">0</span></button>
@@ -58,4 +59,29 @@
   `;
 
   document.currentScript.insertAdjacentHTML('beforebegin', header);
+
+  const menuToggle = document.querySelector('.menu-toggle');
+  const mainNav = document.getElementById('mainNav');
+  const closeMenu = () => {
+    mainNav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Ouvrir le menu');
+    menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+  };
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+    menuToggle.innerHTML = `<i class="fas fa-${isOpen ? 'times' : 'bars'}"></i>`;
+  });
+  mainNav.addEventListener('click', event => {
+    if (event.target.closest('a')) closeMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mainNav.classList.contains('open')) {
+      closeMenu();
+      menuToggle.focus();
+    }
+  });
 })();

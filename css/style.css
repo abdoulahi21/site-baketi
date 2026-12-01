@@ -64,6 +64,14 @@ img{max-width:100%;display:block}
 .main-nav::-webkit-scrollbar{display:none}
 .main-nav a{color:var(--text-light);white-space:nowrap;padding:.4rem 0;border-bottom:2px solid transparent;transition:var(--transition)}
 .main-nav a:hover,.main-nav a.active{color:var(--primary);border-bottom-color:var(--accent)}
+.menu-toggle{display:none}
+@media(max-width:767px){
+  .header-controls{width:100%;justify-content:space-between}
+  .main-nav{width:100%;flex-direction:column;gap:.2rem;padding:.6rem 0;transform:none;overflow:visible}
+  .main-nav.open{display:flex}
+  .main-nav a{padding:.55rem 0}
+  .menu-toggle{display:flex}
+}
 @media(min-width:768px){.main-nav{display:flex}}
 
 /* ===== HERO ===== */
